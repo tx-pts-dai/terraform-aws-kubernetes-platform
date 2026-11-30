@@ -324,6 +324,23 @@
   
   
     <li class="md-tabs__item">
+      <a href="coredns/" class="md-tabs__link">
+        
+  
+    
+  
+  CoreDNS
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="sandbox-cleanup/" class="md-tabs__link">
         
   
@@ -628,6 +645,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#coredns" class="md-nav__link">
+    <span class="md-ellipsis">
+      CoreDNS
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#karpenter-consolidation" class="md-nav__link">
     <span class="md-ellipsis">
       Karpenter consolidation
@@ -860,6 +886,26 @@
   
   
     <li class="md-nav__item">
+      <a href="coredns/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CoreDNS
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="sandbox-cleanup/" class="md-nav__link">
         
   
@@ -890,10 +936,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   <span class="md-ellipsis">
@@ -904,8 +950,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             Submodules
           </label>
@@ -1103,10 +1149,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
             
   
   <span class="md-ellipsis">
@@ -1117,8 +1163,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             Examples
           </label>
@@ -1225,10 +1271,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_5" >
         
           
-          <label class="md-nav__link" for="__nav_7_5" id="__nav_7_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
             
   
   <span class="md-ellipsis">
@@ -1239,8 +1285,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_5">
             <span class="md-nav__icon md-icon"></span>
             Snippets
           </label>
@@ -1416,6 +1462,15 @@
   <a href="#argo-cd" class="md-nav__link">
     <span class="md-ellipsis">
       Argo CD
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#coredns" class="md-nav__link">
+    <span class="md-ellipsis">
+      CoreDNS
     </span>
   </a>
   
@@ -1711,6 +1766,15 @@ including how to migrate the ALB controller that is deployed via ArgoCD today.</
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="p">}]</span>
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">}</span>
 </span></code></pre></div>
+<h2 id="coredns">CoreDNS<a class="headerlink" href="#coredns" title="Permanent link">&para;</a></h2>
+<p>The module installs its own Corefile for the CoreDNS add-on: the add-on's default with
+<code>prefer_udp</code> on <code>forward</code>, so CoreDNS queries the VPC resolver over UDP even when the client used
+TCP. This stops intermittent <code>dial tcp &lt;vpc&gt;.2:53: i/o timeout</code> SERVFAILs, mostly triggered by
+Tailscale exit nodes. Set <code>coredns = { use_addon_default_corefile = true }</code> to keep the add-on's
+default, or <code>coredns = { corefile = ... }</code> to install your own.</p>
+<p>The Corefile replaces the add-on's default completely, so it has to be checked against the new
+default whenever the add-on moves to a new CoreDNS version. See the
+<a href="coredns/">CoreDNS guide</a> for the reasoning, the test results and the check.</p>
 <h2 id="karpenter-consolidation">Karpenter consolidation<a class="headerlink" href="#karpenter-consolidation" title="Permanent link">&para;</a></h2>
 <p><a href="https://karpenter.sh/docs/concepts/disruption/">Official documentation</a></p>
 <p>Karpenter offers 3 different consolidation policies, each of them covers different use cases and should be carefully chosen, in order to prevent possible unwanted impacts on workloads stability or costs:</p>
@@ -2204,6 +2268,13 @@ including how to migrate the ALB controller that is deployed via ArgoCD today.</
 <td><a name="input_cluster_admins"></a> <a href="..#input_cluster_admins">cluster_admins</a></td>
 <td>Map of IAM roles to add as cluster admins<br/>  role_arn: ARN of the IAM role to add as cluster admin<br/>  role_name: Name of the IAM role to add as cluster admin<br/>  kubernetes_groups: List of Kubernetes groups to add the role to (default: ["system:masters"])<br/><br/>role_arn and role_name are mutually exclusive, exactly one must be set.</td>
 <td><pre>map(object({<br/>    role_arn          = optional(string)<br/>    role_name         = optional(string)<br/>    kubernetes_groups = optional(list(string))<br/>  }))</pre></td>
+<td><code>{}</code></td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr>
+<td><a name="input_coredns"></a> <a href="..#input_coredns">coredns</a></td>
+<td>CoreDNS add-on settings. Used only when the module manages CoreDNS (every setup except pure Auto Mode).<br/>  - corefile: Corefile to install instead of the module's. Replaces the whole file.<br/>  - use_addon_default_corefile: Install the add-on's built-in Corefile instead of the module's. Ignored when corefile is set.<br/><br/>By default the module installs files/coredns/Corefile: the EKS add-on's default Corefile with <code>prefer_udp</code> on <code>forward</code>, so CoreDNS queries the VPC resolver over UDP even when the client used TCP. See docs/coredns.md for the reasoning and for what to check when the add-on version changes. An <code>extra_cluster_addons</code> entry named <code>coredns</code> replaces the module's definition and ignores these settings.</td>
+<td><pre>object({<br/>    corefile                   = optional(string)<br/>    use_addon_default_corefile = optional(bool, false)<br/>  })</pre></td>
 <td><code>{}</code></td>
 <td style="text-align: center;">no</td>
 </tr>
