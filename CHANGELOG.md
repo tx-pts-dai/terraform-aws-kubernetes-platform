@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [9.2.0](https://github.com/tx-pts-dai/terraform-aws-kubernetes-platform/compare/v9.1.0...v9.2.0) (2026-11-30)
+
+### Features
+
+* CoreDNS Corefile with prefer_udp by default (FUM-4456) ([#342](https://github.com/tx-pts-dai/terraform-aws-kubernetes-platform/issues/342)) ([66d7a48](https://github.com/tx-pts-dai/terraform-aws-kubernetes-platform/commit/66d7a48fdc61c127c4fb44e47ef31fcdf213821f))
+
 ## [9.1.0](https://github.com/tx-pts-dai/terraform-aws-kubernetes-platform/compare/v9.0.0...v9.1.0) (2026-11-25)
 
 ### Features
