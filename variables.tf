@@ -339,9 +339,15 @@ variable "enable_karpenter" {
 }
 
 variable "karpenter" {
-  description = "Karpenter configurations"
+  description = <<-EOT
+    Karpenter configurations.
+    zram_size: Bottlerocket zram swap size on the default EC2NodeClass, "0" disables swap (bottlerocket-os/bottlerocket#4916). Bottlerocket's default is "1Gi".
+    eviction_hard_memory_available: kubelet hard eviction threshold for memory on the default EC2NodeClass. Kubelet's default is "100Mi".
+  EOT
   type = object({
-    subnet_cidrs = optional(list(string), [])
+    subnet_cidrs                   = optional(list(string), [])
+    zram_size                      = optional(string, "0")
+    eviction_hard_memory_available = optional(string, "10%")
   })
   default = {}
 }

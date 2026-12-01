@@ -565,15 +565,14 @@ resource "helm_release" "karpenter_resources" {
         kubelet:
           imageGCHighThresholdPercent: 70
           imageGCLowThresholdPercent: 60
-        # zram swap makes the kernel swap out kubelet and containerd (bottlerocket-os/bottlerocket#4916).
+          evictionHard:
+            memory.available: ${jsonencode(var.karpenter.eviction_hard_memory_available)}
         # A consumer-provided userData replaces this block entirely; carry these settings over.
         userData: |
           [settings.kernel.zram]
-          size = "0"
+          size = ${jsonencode(var.karpenter.zram_size)}
           [settings.kubernetes]
           merge-default-eviction-settings = true
-          [settings.kubernetes.eviction-hard]
-          "memory.available" = "10%"
     EOT
   ], var.karpenter_resources_helm_values)
 
