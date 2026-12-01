@@ -568,8 +568,9 @@ resource "helm_release" "karpenter_resources" {
           evictionHard:
             memory.available: ${jsonencode(var.karpenter.eviction_hard_memory_available)}
         # A consumer-provided userData replaces this block entirely; carry these settings over.
-        # merge-default-eviction-settings: with a partial evictionHard, kubelet sets the unlisted
-        # signals (nodefs, imagefs, inodes) to 0; this keeps their defaults instead.
+        # merge-default-eviction-settings: evictionHard above only sets memory.available. Without
+        # this, kubelet turns off its disk eviction thresholds (nodefs, imagefs, inodes), and a
+        # full disk would no longer evict pods. With it, those keep kubelet's defaults.
         userData: |
           [settings.kernel.zram]
           size = ${jsonencode(var.karpenter.zram_size)}
