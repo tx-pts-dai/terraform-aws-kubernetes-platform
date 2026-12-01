@@ -561,10 +561,19 @@ resource "helm_release" "karpenter_resources" {
       default:
         enabled: true
         amiSelectorTerms:
-          - alias: bottlerocket@v1.68.0 # renovate: datasource=github-releases depName=bottlerocket-os/bottlerocket
+          - alias: bottlerocket@v1.70.0 # renovate: datasource=github-releases depName=bottlerocket-os/bottlerocket
         kubelet:
           imageGCHighThresholdPercent: 70
           imageGCLowThresholdPercent: 60
+        # zram swap makes the kernel swap out kubelet and containerd (bottlerocket-os/bottlerocket#4916).
+        # A consumer-provided userData replaces this block entirely; carry these settings over.
+        userData: |
+          [settings.kernel.zram]
+          size = "0"
+          [settings.kubernetes]
+          merge-default-eviction-settings = true
+          [settings.kubernetes.eviction-hard]
+          "memory.available" = "10%"
     EOT
   ], var.karpenter_resources_helm_values)
 
