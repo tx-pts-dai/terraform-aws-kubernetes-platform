@@ -63,25 +63,19 @@ jobs:
         with:
           directory: ${{ matrix.directory }}
 
-      - name: Pre-commit Terraform ${{ steps.minMax.outputs.minVersion }}
-        # Run only validate pre-commit check on min version supported
-        if: ${{ matrix.directory !=  '.' }}
-        uses: clowdhaus/terraform-composite-actions/pre-commit@v1.14.0
+      # Only terraform_validate runs here: skip the composite action and its flaky terraform-docs download
+      - name: Setup Terraform ${{ steps.minMax.outputs.minVersion }}
+        uses: hashicorp/setup-terraform@v4.0.1
         with:
-          terraform-version: ${{ steps.minMax.outputs.minVersion }}
-          tflint-version: ${{ env.TFLINT_VERSION }}
-          terraform-docs-version: ${{ env.TERRAFORM_DOCS_VERSION }}
-          args: 'terraform_validate --color=always --show-diff-on-failure --files ${{ matrix.directory }}/*'
+          terraform_version: ${{ steps.minMax.outputs.minVersion }}
+          terraform_wrapper: false
 
-      - name: Pre-commit Terraform ${{ steps.minMax.outputs.minVersion }}
-        # Run only validate pre-commit check on min version supported
-        if: ${{ matrix.directory ==  '.' }}
-        uses: clowdhaus/terraform-composite-actions/pre-commit@v1.14.0
-        with:
-          terraform-version: ${{ steps.minMax.outputs.minVersion }}
-          tflint-version: ${{ env.TFLINT_VERSION }}
-          terraform-docs-version: ${{ env.TERRAFORM_DOCS_VERSION }}
-          args: 'terraform_validate --color=always --show-diff-on-failure --files $(ls *.tf)'
+      - name: Pre-commit terraform_validate
+        env:
+          DIRECTORY: ${{ matrix.directory }}
+        run: |
+          if [ "$DIRECTORY" = . ]; then files=(*.tf); else files=("$DIRECTORY"/*); fi
+          pipx run pre-commit run terraform_validate --color=always --show-diff-on-failure --files "${files[@]}"
 
   preCommitMaxVersion:
     name: verify pre-commit max TF
