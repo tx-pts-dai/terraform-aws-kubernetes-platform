@@ -2399,8 +2399,8 @@ default whenever the add-on moves to a new CoreDNS version. See the
 </tr>
 <tr>
 <td><a name="input_karpenter"></a> <a href="..#input_karpenter">karpenter</a></td>
-<td>Karpenter configurations</td>
-<td><pre>object({<br/>    subnet_cidrs = optional(list(string), [])<br/>  })</pre></td>
+<td>Karpenter configurations.<br/>zram_size: Bottlerocket zram swap size on the default EC2NodeClass, "0" disables swap (bottlerocket-os/bottlerocket#4916). Bottlerocket's default is "1Gi".<br/>eviction_hard_memory_available: kubelet hard eviction threshold for memory on the default EC2NodeClass. Kubelet's default is "100Mi".</td>
+<td><pre>object({<br/>    subnet_cidrs                   = optional(list(string), [])<br/>    zram_size                      = optional(string, "0")<br/>    eviction_hard_memory_available = optional(string, "10%")<br/>  })</pre></td>
 <td><code>{}</code></td>
 <td style="text-align: center;">no</td>
 </tr>
