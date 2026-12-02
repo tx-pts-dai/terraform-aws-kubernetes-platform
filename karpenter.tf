@@ -561,10 +561,21 @@ resource "helm_release" "karpenter_resources" {
       default:
         enabled: true
         amiSelectorTerms:
-          - alias: bottlerocket@v1.68.0 # renovate: datasource=github-releases depName=bottlerocket-os/bottlerocket
+          - alias: bottlerocket@v1.70.0 # renovate: datasource=github-releases depName=bottlerocket-os/bottlerocket
         kubelet:
           imageGCHighThresholdPercent: 70
           imageGCLowThresholdPercent: 60
+          evictionHard:
+            memory.available: ${jsonencode(var.karpenter.eviction_hard_memory_available)}
+        # A consumer-provided userData replaces this block entirely; carry these settings over.
+        # merge-default-eviction-settings: evictionHard above only sets memory.available. Without
+        # this, kubelet turns off its disk eviction thresholds (nodefs, imagefs, inodes), and a
+        # full disk would no longer evict pods. With it, those keep kubelet's defaults.
+        userData: |
+          [settings.kernel.zram]
+          size = ${jsonencode(var.karpenter.zram_size)}
+          [settings.kubernetes]
+          merge-default-eviction-settings = true
     EOT
   ], var.karpenter_resources_helm_values)
 
