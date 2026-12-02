@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [9.3.0](https://github.com/tx-pts-dai/terraform-aws-kubernetes-platform/compare/v9.2.0...v9.3.0) (2026-12-02)
+
+### Features
+
+* **karpenter:** Bottlerocket 1.70.0, disable zram swap, set eviction threshold (FUM-4454) ([#345](https://github.com/tx-pts-dai/terraform-aws-kubernetes-platform/issues/345)) ([a75f0cd](https://github.com/tx-pts-dai/terraform-aws-kubernetes-platform/commit/a75f0cd5d3cb4c23ff1b2319767abc70b5c32cfc))
+
 ## [9.2.0](https://github.com/tx-pts-dai/terraform-aws-kubernetes-platform/compare/v9.1.0...v9.2.0) (2026-11-30)
 
 ### Features
