@@ -473,13 +473,13 @@ variable "argocd_capability" {
 ################################################################################
 
 variable "enable_ack" {
-  description = "Enable ACK (AWS Controllers for Kubernetes) EKS capability. Note: AdministratorAccess is attached by default. Use ack_iam_policy_arn to override with a least-privilege policy."
+  description = "Enable ACK (AWS Controllers for Kubernetes) EKS capability. By default the capability role can only manage EKS Pod Identity associations on this cluster; other ACK resources fail at reconcile time. Use ack_iam_policy_arn to attach a different policy."
   type        = bool
   default     = true
 }
 
 variable "ack_iam_policy_arn" {
-  description = "IAM policy ARN to attach to the ACK capability role. Defaults to AdministratorAccess if not specified."
+  description = "IAM policy ARN to attach to the ACK capability role instead of the module-managed policy, which only allows EKS Pod Identity associations on this cluster. The ARN must be known at plan time."
   type        = string
   default     = null
 }

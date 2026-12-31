@@ -2,6 +2,44 @@
 # EKS Capabilities
 ################################################################################
 
+locals {
+  ack_pod_identity_association_arn = "${replace(module.eks.cluster_arn, ":cluster/", ":podidentityassociation/")}/*"
+
+  ack_iam_policy_statements = {
+    PodIdentityAssociationsOnCluster = {
+      actions = [
+        "eks:CreatePodIdentityAssociation",
+        "eks:ListPodIdentityAssociations",
+      ]
+      resources = [module.eks.cluster_arn]
+    }
+    PodIdentityAssociations = {
+      actions = [
+        "eks:DeletePodIdentityAssociation",
+        "eks:DescribePodIdentityAssociation",
+        "eks:ListTagsForResource",
+        "eks:TagResource",
+        "eks:UntagResource",
+        "eks:UpdatePodIdentityAssociation",
+      ]
+      resources = [local.ack_pod_identity_association_arn]
+    }
+    GetAssociatedRoles = {
+      actions   = ["iam:GetRole"]
+      resources = ["arn:aws:iam::${local.account_id}:role/*"]
+    }
+    PassRolesToPodIdentity = {
+      actions   = ["iam:PassRole"]
+      resources = ["arn:aws:iam::${local.account_id}:role/*"]
+      condition = [{
+        test     = "StringEquals"
+        variable = "iam:PassedToService"
+        values   = ["pods.eks.amazonaws.com"]
+      }]
+    }
+  }
+}
+
 module "ack_capability" {
   source  = "terraform-aws-modules/eks/aws//modules/capability"
   version = "21.29.0"
@@ -14,9 +52,8 @@ module "ack_capability" {
   iam_role_name            = "ack-${local.id}"
   iam_role_use_name_prefix = false
 
-  iam_role_policies = {
-    ack = coalesce(var.ack_iam_policy_arn, "arn:aws:iam::aws:policy/AdministratorAccess")
-  }
+  iam_policy_statements = var.ack_iam_policy_arn == null ? local.ack_iam_policy_statements : null
+  iam_role_policies     = var.ack_iam_policy_arn == null ? {} : { ack = var.ack_iam_policy_arn }
 
   tags = local.tags
 
